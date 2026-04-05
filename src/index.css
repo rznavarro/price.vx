@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-cormorant: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-baskerville: "Libre Baskerville", serif;
+
+  --color-vx-black: #0A0A0A;
+  --color-vx-surface: #111009;
+  --color-vx-raised: #181410;
+  --color-vx-cream: #E8E0D0;
+  --color-vx-parchment: #A89880;
+  --color-vx-tobacco: #5A4A38;
+  --color-vx-gold: #B8963E;
+  --color-vx-gold-dim: rgba(184, 150, 62, 0.10);
+  --color-vx-gold-bright: #C8A84E;
+  --color-vx-copper: #8B5E3C;
+  --color-vx-copper-dim: rgba(139, 94, 60, 0.12);
+  --color-vx-forest: #2A4A32;
+  --color-vx-forest-dim: rgba(42, 74, 50, 0.12);
+  --color-vx-amber: #7A5E20;
+  --color-vx-amber-dim: rgba(122, 94, 32, 0.12);
+  --color-vx-burgundy: #6B1E2A;
+  --color-vx-burgundy-dim: rgba(107, 30, 42, 0.12);
+  --color-vx-border: #1E1A14;
+  --color-vx-border-mid: #2C251C;
+  --color-vx-border-gold: rgba(184, 150, 62, 0.25);
+}
+
+@layer base {
+  body {
+    @apply bg-vx-black text-vx-cream font-cormorant selection:bg-vx-gold selection:text-vx-black;
+    cursor: none;
+  }
+
+  input, button, select {
+    @apply font-mono;
+  }
+}
+
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.custom-cursor {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--color-vx-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: width 0.3s, height 0.3s, transform 0.1s ease-out;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.hover {
+  width: 18px;
+  height: 18px;
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: .15em solid var(--color-vx-gold);
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: .15em;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--color-vx-gold); }
+}
+
+.loader-line {
+  height: 2px;
+  background: var(--color-vx-gold);
+  width: 0;
+  animation: load 2s linear infinite;
+}
+
+@keyframes load {
+  0% { width: 0; left: 0; }
+  50% { width: 100%; left: 0; }
+  100% { width: 0; left: 100%; }
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
